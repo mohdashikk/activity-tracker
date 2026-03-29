@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { signup, signIn } from "../features/auth/authService";
+import { signUp, signIn } from "../features/auth/authService";
+import { useRouter } from 'next/navigation';
 
+ 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
 
   const handleSignUp = async () => {
-    alert("working");
+   
     try {
-      await signup(email, password);
+      await signUp(email, password);
+      router.push('/dashboard')
       alert("Signed successfully");
     } catch (err: any) {
       alert(err.message);
@@ -20,6 +24,7 @@ const LoginPage = () => {
   const handleSignin = async () => {
     try {
       await signIn(email, password);
+        router.push('/dashboard')
       alert("Login sussessfull");
     } catch (err: any) {
       alert(err.message);
